@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dream House creates thoughtful homes and interiors, from the first plan to the finishing details.">
+    <title>Dream House | Homes & Interiors</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #25231f;
+            --muted: #716e67;
+            --cream: #f7f5f0;
+            --gold: #c69245;
+            --dark: #292822;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: #fff;
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.65;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .site-header {
+            position: absolute;
+            z-index: 2;
+            top: 0;
+            left: 0;
+            display: flex;
+            width: 100%;
+            align-items: center;
+            justify-content: space-between;
+            padding: 24px 8%;
+            color: #fff;
+        }
+
+        .brand {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.55rem;
+            font-weight: 700;
+            letter-spacing: .04em;
+            white-space: nowrap;
+        }
+
+        .brand span {
+            color: #e8b966;
+        }
+
+        .navigation {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+            font-size: .88rem;
+        }
+
+        .navigation a {
+            transition: color .2s ease;
+        }
+
+        .navigation a:hover {
+            color: #e8b966;
+        }
+
+        .navigation .nav-contact {
+            padding: 9px 16px;
+            border: 1px solid rgba(255, 255, 255, .75);
+            border-radius: 2px;
+        }
+
+        .hero {
+            display: flex;
+            min-height: 680px;
+            min-height: min(760px, 100svh);
+            align-items: center;
+            padding: 130px 8% 90px;
+            color: #fff;
+            background:
+                linear-gradient(90deg, rgba(20, 19, 17, .72), rgba(20, 19, 17, .17)),
+                url("dream-home.jpg") center 52% / cover no-repeat;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .eyebrow {
+            margin: 0 0 13px;
+            color: var(--gold);
+            font-size: .78rem;
+            font-weight: 700;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+        }
+
+        .hero .eyebrow {
+            color: #f1c778;
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin-top: 0;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.15;
+        }
+
+        h1 {
+            max-width: 620px;
+            margin-bottom: 20px;
+            font-size: clamp(2.8rem, 6vw, 5.2rem);
+            font-weight: 400;
+        }
+
+        .hero-copy {
+            max-width: 490px;
+            margin-bottom: 30px;
+            color: rgba(255, 255, 255, .86);
+            font-size: 1.05rem;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 22px;
+            border: 1px solid var(--gold);
+            background: var(--gold);
+            color: #fff;
+            font-size: .9rem;
+            font-weight: 700;
+            transition: background .2s ease, color .2s ease;
+        }
+
+        .button:hover {
+            background: transparent;
+            color: inherit;
+        }
+
+        .intro {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            padding: 29px 8%;
+            background: var(--cream);
+        }
+
+        .intro-item {
+            text-align: center;
+        }
+
+        .intro-item strong {
+            display: block;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.2rem;
+            font-weight: 400;
+        }
+
+        .intro-item span {
+            color: var(--muted);
+            font-size: .85rem;
+        }
+
+        .section {
+            padding: 96px 8%;
+        }
+
+        .section-heading {
+            max-width: 620px;
+            margin: 0 auto 44px;
+            text-align: center;
+        }
+
+        .section-heading h2,
+        .about h2 {
+            margin-bottom: 14px;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 400;
+        }
+
+        .section-heading > p:last-child,
+        .about-copy > p:not(.eyebrow) {
+            color: var(--muted);
+        }
+
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 9%;
+            background: var(--cream);
+        }
+
+        .about-mark {
+            display: grid;
+            min-height: 350px;
+            place-items: center;
+            background:
+                linear-gradient(rgba(40, 37, 31, .12), rgba(40, 37, 31, .12)),
+                url("dream-home.jpg") center / cover no-repeat;
+        }
+
+        .about-mark span {
+            padding: 12px 20px;
+            border: 1px solid rgba(255, 255, 255, .8);
+            color: #fff;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.2rem;
+            letter-spacing: .08em;
+        }
+
+        .about-copy .button {
+            margin-top: 8px;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .service-card {
+            min-height: 235px;
+            padding: 30px 27px;
+            border: 1px solid #e8e4dc;
+        }
+
+        .service-number {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: var(--gold);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.15rem;
+        }
+
+        .service-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+            font-weight: 400;
+        }
+
+        .service-card p {
+            margin-bottom: 0;
+            color: var(--muted);
+            font-size: .92rem;
+        }
+
+        .projects {
+            background: var(--cream);
+        }
+
+        .project-card {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #fff;
+        }
+
+        .project-image {
+            min-height: 360px;
+            background: url("dream-home.jpg") center / cover no-repeat;
+        }
+
+        .project-copy {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 42px;
+        }
+
+        .project-copy h3 {
+            margin-bottom: 15px;
+            font-size: 2rem;
+            font-weight: 400;
+        }
+
+        .project-copy p:not(.eyebrow) {
+            color: var(--muted);
+        }
+
+        .text-link {
+            margin-top: 5px;
+            color: #986a2b;
+            font-size: .9rem;
+            font-weight: 700;
+        }
+
+        .contact {
+            padding: 72px 8%;
+            background: var(--dark);
+            color: #fff;
+            text-align: center;
+        }
+
+        .contact h2 {
+            margin-bottom: 12px;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 400;
+        }
+
+        .contact p:not(.eyebrow) {
+            margin-bottom: 25px;
+            color: rgba(255, 255, 255, .74);
+        }
+
+        footer {
+            padding: 18px 8%;
+            background: #211f1b;
+            color: rgba(255, 255, 255, .7);
+            font-size: .82rem;
+            text-align: center;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        @media (max-width: 760px) {
+            .site-header {
+                align-items: flex-start;
+                gap: 18px;
+                padding: 20px 6%;
+            }
+
+            .navigation {
+                flex-wrap: wrap;
+                justify-content: flex-end;
+                gap: 9px 15px;
+                font-size: .8rem;
+            }
+
+            .navigation .nav-contact {
+                padding: 4px 9px;
+            }
+
+            .hero {
+                min-height: 640px;
+                padding: 130px 7% 75px;
+                background-position: 58% center;
+            }
+
+            .intro {
+                gap: 12px;
+                padding: 22px 5%;
+            }
+
+            .intro-item strong {
+                font-size: 1rem;
+            }
+
+            .intro-item span {
+                font-size: .75rem;
+            }
+
+            .section {
+                padding: 68px 7%;
+            }
+
+            .about,
+            .project-card {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .about-mark {
+                min-height: 280px;
+            }
+
+            .services {
+                grid-template-columns: 1fr;
+            }
+
+            .service-card {
+                min-height: 0;
+            }
+
+            .service-number {
+                margin-bottom: 12px;
+            }
+
+            .project-image {
+                min-height: 280px;
+            }
+
+            .project-copy {
+                padding: 8px 26px 30px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .site-header {
+                display: block;
+            }
+
+            .navigation {
+                justify-content: flex-start;
+                margin-top: 10px;
+            }
+
+            .intro {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <a class="brand" href="#home" aria-label="Dream House home"><span>Dream</span> House</a>
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#projects">Projects</a>
+            <a class="nav-contact" href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="eyebrow">Homes made for living</p>
+                <h1>A beautiful home begins with a dream.</h1>
+                <p class="hero-copy">Thoughtful architecture, warm interiors, and the little details that make a house feel like yours.</p>
+                <a class="button" href="#projects">Explore our work</a>
+            </div>
+        </section>
+
+        <section class="intro" aria-label="Our approach">
+            <div class="intro-item"><strong>Considered design</strong><span>Made around the way you live</span></div>
+            <div class="intro-item"><strong>Quality materials</strong><span>Chosen to last beautifully</span></div>
+            <div class="intro-item"><strong>Personal touches</strong><span>Spaces that feel like home</span></div>
+        </section>
+
+        <section class="section about" id="about">
+            <div class="about-mark" role="img" aria-label="A home design inspiration"><span>HOME, REIMAGINED</span></div>
+            <div class="about-copy">
+                <p class="eyebrow">About Dream House</p>
+                <h2>Comfort, character, and a little bit of magic.</h2>
+                <p>We bring house design and decoration together to create welcoming spaces with a sense of calm and character. From the first ideas to the finishing touches, every choice is made with your home and your everyday life in mind.</p>
+                <a class="button" href="#contact">Tell us your idea</a>
+            </div>
+        </section>
+
+        <section class="section" id="services">
+            <div class="section-heading">
+                <p class="eyebrow">What we do</p>
+                <h2>Design that feels like you</h2>
+                <p>From a fresh room update to a complete home concept, we help bring your ideas together.</p>
+            </div>
+            <div class="services">
+                <article class="service-card">
+                    <span class="service-number">01</span>
+                    <h3>Home design</h3>
+                    <p>Thoughtful layouts and inviting spaces, planned around your needs and daily routines.</p>
+                </article>
+                <article class="service-card">
+                    <span class="service-number">02</span>
+                    <h3>Interior decoration</h3>
+                    <p>A considered mix of colors, textures, lighting, and furnishings to bring each room to life.</p>
+                </article>
+                <article class="service-card">
+                    <span class="service-number">03</span>
+                    <h3>Finishing touches</h3>
+                    <p>Materials and details that give your home a cohesive, comfortable, and personal feel.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section projects" id="projects">
+            <div class="section-heading">
+                <p class="eyebrow">A little inspiration</p>
+                <h2>Spaces to come home to</h2>
+                <p>Every home has its own story. We start by listening, then shape a design that feels right for you.</p>
+            </div>
+            <article class="project-card">
+                <div class="project-image" role="img" aria-label="Home design inspiration"></div>
+                <div class="project-copy">
+                    <p class="eyebrow">The Dream House approach</p>
+                    <h3>Make room for the life you love.</h3>
+                    <p>Find the balance between beautiful and practical with a home that feels welcoming in every season.</p>
+                    <a class="text-link" href="#contact">Start a conversation &rarr;</a>
+                </div>
+            </article>
+        </section>
+
+        <section class="contact" id="contact">
+            <p class="eyebrow">Your next chapter starts at home</p>
+            <h2>Have a home in mind?</h2>
+            <p>Tell us what you are dreaming of, and let’s make a plan together.</p>
+            <a class="button" href="#home">Back to the top</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Dream House. Designed with care.</p>
+    </footer>
+</body>
+
+</html>
